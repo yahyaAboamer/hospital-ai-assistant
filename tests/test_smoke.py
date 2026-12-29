@@ -23,6 +23,13 @@ def test_national_id_is_masked(national_id):
     assert count == 1
 
 
+@pytest.mark.parametrize("before", ["01012345678 ", "2026-12-29 ", "7 ", "٠١٠١٢٣٤٥٦٧٨ - "])
+@pytest.mark.parametrize("national_id", ["299 0101 1234567", "29901011234567", "٢٩٩ ٠١٠١ ١٢٣٤٥٦٧"])
+def test_no_part_of_an_id_survives_after_another_number(before, national_id):
+    masked, _ = mask_national_ids(f"ID {before}{national_id}, what now?")
+    assert masked == "ID [NATIONAL_ID], what now?"
+
+
 @pytest.mark.parametrize("text", ["Call 01012345678", "Order 123456789012345", "From 4:00 PM to 8:00 PM"])
 def test_other_numbers_are_left_alone(text):
     assert mask_national_ids(text) == (text, 0)
