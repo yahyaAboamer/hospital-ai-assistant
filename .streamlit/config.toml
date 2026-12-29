@@ -1,0 +1,17 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0B6E69"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF4F3"
+textColor = "#17293A"
+borderColor = "#D3DFDD"
+font = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+baseRadius = "8px"
+headingFontSizes = ["2.1rem", "1.5rem", "1.15rem"]
+paddingTop = "3rem"

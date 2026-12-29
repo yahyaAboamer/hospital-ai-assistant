@@ -1,0 +1,15 @@
+{
+  "note": "Fictional clinics and hours for a portfolio prototype.",
+  "clinics": [
+    {"id": "cardiology", "name_en": "Cardiology Clinic", "name_ar": "عيادة القلب", "location_en": "Building A, floor 2", "location_ar": "المبنى أ، الدور الثاني",
+     "hours": {"sunday": ["09:00", "15:00"], "monday": ["09:00", "15:00"], "tuesday": ["12:00", "18:00"], "wednesday": ["09:00", "15:00"], "thursday": ["09:00", "13:00"], "friday": null, "saturday": null}},
+    {"id": "pediatrics", "name_en": "Pediatrics Clinic", "name_ar": "عيادة الأطفال", "location_en": "Building B, ground floor", "location_ar": "المبنى ب، الدور الأرضي",
+     "hours": {"sunday": ["10:00", "18:00"], "monday": ["10:00", "18:00"], "tuesday": ["10:00", "18:00"], "wednesday": ["10:00", "18:00"], "thursday": ["10:00", "16:00"], "friday": null, "saturday": ["11:00", "15:00"]}},
+    {"id": "dermatology", "name_en": "Dermatology Clinic", "name_ar": "عيادة الجلدية", "location_en": "Building A, floor 1", "location_ar": "المبنى أ، الدور الأول",
+     "hours": {"sunday": ["13:00", "19:00"], "monday": null, "tuesday": ["13:00", "19:00"], "wednesday": null, "thursday": ["13:00", "19:00"], "friday": null, "saturday": ["10:00", "14:00"]}},
+    {"id": "orthopedics", "name_en": "Orthopedics Clinic", "name_ar": "عيادة العظام", "location_en": "Building B, floor 1", "location_ar": "المبنى ب، الدور الأول",
+     "hours": {"sunday": ["09:00", "14:00"], "monday": ["14:00", "20:00"], "tuesday": ["09:00", "14:00"], "wednesday": ["14:00", "20:00"], "thursday": null, "friday": null, "saturday": ["10:00", "13:00"]}},
+    {"id": "dental", "name_en": "Dental Clinic", "name_ar": "عيادة الأسنان", "location_en": "Building C, ground floor", "location_ar": "المبنى ج، الدور الأرضي",
+     "hours": {"sunday": ["10:00", "20:00"], "monday": ["10:00", "20:00"], "tuesday": ["10:00", "20:00"], "wednesday": ["10:00", "20:00"], "thursday": ["10:00", "20:00"], "friday": ["16:00", "20:00"], "saturday": null}}
+  ]
+}
