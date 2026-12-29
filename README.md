@@ -72,7 +72,7 @@ The 12 recorded checks cover same-language and cross-language answers, refusals,
 - **One thing at a time.** A question about both a clinic and a policy gets only the clinic answer.
 - **No memory.** Each question is answered on its own, so follow-up questions need the full context.
 - **Masking covers only 14-digit National IDs.** Names, phone numbers and other personal data are not masked. This is not a full privacy solution.
-- **The usage limits are basic.** The live demo allows 15 questions per visit and 150 per day in total. The daily count resets if the app restarts.
+- **The usage limits are basic.** The live demo allows 15 questions per visit, 40 per day from one network address and 150 per day in total. The daily counts are kept in memory and reset if the app restarts.
 - **No login, audit log or real hospital systems.** A real deployment would need all three.
 
 ## Built with

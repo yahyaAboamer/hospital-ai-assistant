@@ -27,6 +27,11 @@ def prepare() -> DailyLimit:
     return DailyLimit()
 
 
+def visitor_address() -> str:
+    """The visitor's network address. Railway's proxy sets X-Real-IP; locally there is no proxy."""
+    return st.context.headers.get("X-Real-IP") or st.context.ip_address or "local"
+
+
 def text_block(text: str, language: str, key: str) -> None:
     """Show text, right to left when it is Arabic."""
     with st.container(key=f"{'rtl' if language == 'ar' else 'ltr'}-{key}"):
@@ -124,8 +129,8 @@ question = typed or picked
 if question and question.strip():
     if st.session_state.asked >= QUESTIONS_PER_VISIT:
         st.warning(f"This demo allows {QUESTIONS_PER_VISIT} questions per visit. Thank you for trying it.")
-    elif not daily_limit.take():
-        st.warning("The demo has reached its question limit for today. Please come back tomorrow.")
+    elif not daily_limit.take(visitor_address()):
+        st.warning("Today's question limit for this demo has been reached. Please come back tomorrow.")
     else:
         st.session_state.asked += 1
         try:

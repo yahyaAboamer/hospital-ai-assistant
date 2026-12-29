@@ -4,9 +4,12 @@ import re
 
 MASK = "[NATIONAL_ID]"
 
+# Up to three separators may sit between two digits: spaces, dots, slashes, underscores, any dash,
+# and the invisible direction marks that often come along when Arabic text is copied.
+_SEPARATORS = r"[\s._/\-\u2010-\u2015\u2212\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]{0,3}"
+
 # In Python, \d matches Arabic-Indic digits (٠-٩) as well as 0-9.
-# A single space or hyphen between digits is allowed, so "2990101 1234567" is caught too.
-_NATIONAL_ID = re.compile(r"(?<!\d)\d(?:[ -]?\d){13}(?!\d)")
+_NATIONAL_ID = re.compile(rf"(?<!\d)\d(?:{_SEPARATORS}\d){{13}}(?!\d)")
 
 
 def mask_national_ids(text: str) -> tuple[str, int]:

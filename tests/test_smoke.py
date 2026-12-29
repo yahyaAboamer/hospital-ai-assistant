@@ -13,10 +13,13 @@ from limits import DailyLimit
 from masking import mask_national_ids
 
 
-@pytest.mark.parametrize("national_id", ["29901011234567", "٢٩٩٠١٠١١٢٣٤٥٦٧", "299 0101 1234567", "2990101-1234567"])
+@pytest.mark.parametrize("national_id", ["29901011234567", "٢٩٩٠١٠١١٢٣٤٥٦٧", "299 0101 1234567", "2990101-1234567",
+    "299.0101.1234567", "299  0101  1234567", "299\u00a00101\u00a01234567", "299\u20130101\u20131234567",
+    "\u200f299\u200f0101\u200e1234567", "٢٩٩ - ٠١٠١ - ١٢٣٤٥٦٧",
+])
 def test_national_id_is_masked(national_id):
     masked, count = mask_national_ids(f"ID {national_id}, what now?")
-    assert masked == "ID [NATIONAL_ID], what now?"
+    assert masked.replace("\u200f", "") == "ID [NATIONAL_ID], what now?"
     assert count == 1
 
 
@@ -72,6 +75,7 @@ def test_answers_with_bad_citations_are_rejected():
         assert rag.check_citations(reply.model_copy(update=change), fetched) is None
 
 
-def test_daily_limit_stops_at_the_limit():
-    limit = DailyLimit(limit=2)
-    assert [limit.take() for _ in range(3)] == [True, True, False]
+def test_daily_limits():
+    limit = DailyLimit(total=3, per_address=2)
+    assert [limit.take("a") for _ in range(3)] == [True, True, False]  # one address cannot use everything
+    assert [limit.take("b") for _ in range(2)] == [True, False]  # the total still applies
